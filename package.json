@@ -1,0 +1,24 @@
+{
+  "name": "revenue-pricing-rules-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cedarline Commerce pricing rules engine with TypeScript, Apex, and shared golden cases.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "golden:write": "tsx scripts/write-golden.ts",
+    "sync:fixtures": "node scripts/sync-fixtures.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5",
+    "vitest": "^5.1.2"
+  }
+}

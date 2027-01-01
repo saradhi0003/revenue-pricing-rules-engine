@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cedarline Commerce · Price Desk</title>
+    <meta
+      name="description"
+      content="Synthetic price calculator for the Cedarline Commerce catalog. Shows the list to floor waterfall and approval routing."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/demo/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">Cedarline Commerce · synthetic catalog 2026.1</p>
+        <h1>Price Desk</h1>
+        <p class="lede">
+          Build a quote from the fictional workplace catalog. The engine walks list, price book,
+          volume tier, bundle, discretionary discount, and floor, then names the approver.
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="panel" aria-labelledby="quote-heading">
+          <h2 id="quote-heading">Quote</h2>
+          <label class="field">
+            <span>Price book</span>
+            <select id="price-book"></select>
+          </label>
+
+          <div class="presets" id="presets"></div>
+
+          <div class="catalog" id="catalog"></div>
+
+          <label class="field">
+            <span>Requested discount (%)</span>
+            <input id="discount" type="number" min="0" max="100" step="0.01" value="0" />
+          </label>
+          <p class="hint">0–10% stays with the sales rep. Above 35% is blocked.</p>
+        </section>
+
+        <section class="panel result" aria-labelledby="result-heading">
+          <h2 id="result-heading">Waterfall</h2>
+          <div id="status" class="status" role="status"></div>
+          <ol class="waterfall" id="waterfall"></ol>
+          <div id="bundles" class="bundles"></div>
+          <table class="lines" id="lines"></table>
+          <div id="approval" class="approval"></div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        Fictional catalog only. No live customer, org, or employer data.
+      </footer>
+    </div>
+    <script type="module" src="/src/demo/main.ts"></script>
+  </body>
+</html>

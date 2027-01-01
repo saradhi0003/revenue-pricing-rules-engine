@@ -1,0 +1,263 @@
+{
+  "catalogVersion": "2026.1",
+  "cases": [
+    {
+      "id": "G01",
+      "name": "Standard desk at quantity one",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-DESK-01", "quantity": 1 }] }
+    },
+    {
+      "id": "G02",
+      "name": "Furniture volume tier at quantity three",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-DESK-01", "quantity": 3 }] }
+    },
+    {
+      "id": "G03",
+      "name": "Furniture volume tier at quantity six",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-CHAIR-02", "quantity": 6 }] }
+    },
+    {
+      "id": "G04",
+      "name": "Furniture volume tier at quantity twelve",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-SHELF-08", "quantity": 12 }] }
+    },
+    {
+      "id": "G05",
+      "name": "Electronics volume tier at quantity five",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-MON-04", "quantity": 5 }] }
+    },
+    {
+      "id": "G06",
+      "name": "Accessory volume tier at quantity ten",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-CABLE-06", "quantity": 10 }] }
+    },
+    {
+      "id": "G07",
+      "name": "Service line has no volume discount",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-SVC-10", "quantity": 8 }] }
+    },
+    {
+      "id": "G08",
+      "name": "Partner price book on a desk",
+      "input": { "priceBook": "PARTNER", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-DESK-01", "quantity": 1 }] }
+    },
+    {
+      "id": "G09",
+      "name": "Enterprise price book on a monitor",
+      "input": { "priceBook": "ENTERPRISE", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-MON-04", "quantity": 1 }] }
+    },
+    {
+      "id": "G10",
+      "name": "Partner book plus furniture volume tier",
+      "input": { "priceBook": "PARTNER", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-DESK-01", "quantity": 4 }] }
+    },
+    {
+      "id": "G11",
+      "name": "Workspace Starter bundle exact match",
+      "input": {
+        "priceBook": "STANDARD",
+        "requestedDiscountPercent": 0,
+        "lines": [
+          { "sku": "CL-DESK-01", "quantity": 1 },
+          { "sku": "CL-CHAIR-02", "quantity": 1 },
+          { "sku": "CL-LAMP-03", "quantity": 1 }
+        ]
+      }
+    },
+    {
+      "id": "G12",
+      "name": "Workspace Starter with an extra lamp left unbundled",
+      "input": {
+        "priceBook": "STANDARD",
+        "requestedDiscountPercent": 0,
+        "lines": [
+          { "sku": "CL-DESK-01", "quantity": 1 },
+          { "sku": "CL-CHAIR-02", "quantity": 1 },
+          { "sku": "CL-LAMP-03", "quantity": 2 }
+        ]
+      }
+    },
+    {
+      "id": "G13",
+      "name": "Dual Display bundle",
+      "input": {
+        "priceBook": "STANDARD",
+        "requestedDiscountPercent": 0,
+        "lines": [
+          { "sku": "CL-MON-04", "quantity": 2 },
+          { "sku": "CL-DOCK-05", "quantity": 1 }
+        ]
+      }
+    },
+    {
+      "id": "G14",
+      "name": "Two Dual Display instances",
+      "input": {
+        "priceBook": "STANDARD",
+        "requestedDiscountPercent": 0,
+        "lines": [
+          { "sku": "CL-MON-04", "quantity": 4 },
+          { "sku": "CL-DOCK-05", "quantity": 2 }
+        ]
+      }
+    },
+    {
+      "id": "G15",
+      "name": "Cable Four-Pack uses leftover units at list",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-CABLE-06", "quantity": 6 }] }
+    },
+    {
+      "id": "G16",
+      "name": "Focus Nook when no desk is present",
+      "input": {
+        "priceBook": "STANDARD",
+        "requestedDiscountPercent": 0,
+        "lines": [
+          { "sku": "CL-CHAIR-02", "quantity": 1 },
+          { "sku": "CL-LAMP-03", "quantity": 1 },
+          { "sku": "CL-MAT-07", "quantity": 1 }
+        ]
+      }
+    },
+    {
+      "id": "G17",
+      "name": "Workspace Starter takes chair and lamp before Focus Nook",
+      "input": {
+        "priceBook": "STANDARD",
+        "requestedDiscountPercent": 0,
+        "lines": [
+          { "sku": "CL-DESK-01", "quantity": 1 },
+          { "sku": "CL-CHAIR-02", "quantity": 1 },
+          { "sku": "CL-LAMP-03", "quantity": 1 },
+          { "sku": "CL-MAT-07", "quantity": 1 }
+        ]
+      }
+    },
+    {
+      "id": "G18",
+      "name": "Incomplete bundle leaves prices unchanged",
+      "input": {
+        "priceBook": "STANDARD",
+        "requestedDiscountPercent": 0,
+        "lines": [
+          { "sku": "CL-DESK-01", "quantity": 1 },
+          { "sku": "CL-CHAIR-02", "quantity": 1 }
+        ]
+      }
+    },
+    {
+      "id": "G19",
+      "name": "Five percent discount stays in the rep band",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 5, "lines": [{ "sku": "CL-DESK-01", "quantity": 1 }] }
+    },
+    {
+      "id": "G20",
+      "name": "Ten percent discount is the rep ceiling",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 10, "lines": [{ "sku": "CL-CHAIR-02", "quantity": 1 }] }
+    },
+    {
+      "id": "G21",
+      "name": "Ten point zero one percent needs a sales manager",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 10.01, "lines": [{ "sku": "CL-DESK-01", "quantity": 1 }] }
+    },
+    {
+      "id": "G22",
+      "name": "Eighteen percent stays with the sales manager",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 18, "lines": [{ "sku": "CL-LAMP-03", "quantity": 1 }] }
+    },
+    {
+      "id": "G23",
+      "name": "Eighteen point five percent routes to deal desk",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 18.5, "lines": [{ "sku": "CL-DOCK-05", "quantity": 1 }] }
+    },
+    {
+      "id": "G24",
+      "name": "Twenty-five percent is the deal desk ceiling",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 25, "lines": [{ "sku": "CL-MAT-07", "quantity": 2 }] }
+    },
+    {
+      "id": "G25",
+      "name": "Thirty percent routes to VP Sales",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 30, "lines": [{ "sku": "CL-SHELF-08", "quantity": 1 }] }
+    },
+    {
+      "id": "G26",
+      "name": "Thirty-five percent is the VP ceiling",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 35, "lines": [{ "sku": "CL-SVC-10", "quantity": 1 }] }
+    },
+    {
+      "id": "G27",
+      "name": "Discount above thirty-five percent is blocked",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 40, "lines": [{ "sku": "CL-DESK-01", "quantity": 1 }] }
+    },
+    {
+      "id": "G28",
+      "name": "Cable discount clamps to floor and escalates to Finance",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 35, "lines": [{ "sku": "CL-CABLE-06", "quantity": 1 }] }
+    },
+    {
+      "id": "G29",
+      "name": "Enterprise Dual Display plus manager discount",
+      "input": {
+        "priceBook": "ENTERPRISE",
+        "requestedDiscountPercent": 12,
+        "lines": [
+          { "sku": "CL-MON-04", "quantity": 2 },
+          { "sku": "CL-DOCK-05", "quantity": 1 }
+        ]
+      }
+    },
+    {
+      "id": "G30",
+      "name": "Mixed cart with independent volume tiers",
+      "input": {
+        "priceBook": "STANDARD",
+        "requestedDiscountPercent": 0,
+        "lines": [
+          { "sku": "CL-DESK-01", "quantity": 3 },
+          { "sku": "CL-CABLE-06", "quantity": 10 },
+          { "sku": "CL-SVC-10", "quantity": 1 }
+        ]
+      }
+    },
+    {
+      "id": "G31",
+      "name": "Empty cart is rejected",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [] }
+    },
+    {
+      "id": "G32",
+      "name": "Unknown SKU is rejected",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-UNKNOWN", "quantity": 1 }] }
+    },
+    {
+      "id": "G33",
+      "name": "Unknown price book is rejected",
+      "input": { "priceBook": "WHOLESALE", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-DESK-01", "quantity": 1 }] }
+    },
+    {
+      "id": "G34",
+      "name": "Zero quantity is rejected",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": 0, "lines": [{ "sku": "CL-DESK-01", "quantity": 0 }] }
+    },
+    {
+      "id": "G35",
+      "name": "Negative discount is rejected",
+      "input": { "priceBook": "STANDARD", "requestedDiscountPercent": -1, "lines": [{ "sku": "CL-DESK-01", "quantity": 1 }] }
+    },
+    {
+      "id": "G36",
+      "name": "Partner starter bundle with rep discount",
+      "input": {
+        "priceBook": "PARTNER",
+        "requestedDiscountPercent": 8,
+        "lines": [
+          { "sku": "CL-DESK-01", "quantity": 2 },
+          { "sku": "CL-CHAIR-02", "quantity": 2 },
+          { "sku": "CL-LAMP-03", "quantity": 2 },
+          { "sku": "CL-CABLE-06", "quantity": 4 }
+        ]
+      }
+    }
+  ]
+}

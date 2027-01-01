@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Confirm Salesforce fixtures match shared JSON
+        run: |
+          npm run sync:fixtures
+          git diff --exit-code -- force-app/main/default/staticresources
+
+  apex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apex tests need a Salesforce org
+        run: |
+          echo "Apex golden tests read CedarlineCatalog and PricingGoldenCases static resources."
+          echo "Run locally with: sf apex run test --class-names PricingEngineTest --result-format human --wait 10"
+          test -f force-app/main/default/classes/PricingEngine.cls
+          test -f force-app/main/default/staticresources/PricingGoldenCases.resource
