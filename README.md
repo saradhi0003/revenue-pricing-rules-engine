@@ -6,7 +6,7 @@ Cedarline Commerce needs one quote path that prices a fictional workplace catalo
 
 [![CI](https://github.com/saradhi0003/revenue-pricing-rules-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/saradhi0003/revenue-pricing-rules-engine/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Demo](https://img.shields.io/badge/demo-price%20desk-0f5c4c)](#demo)
+[![Demo](https://img.shields.io/badge/demo-price%20desk-0f5c4c)](https://price-desk.apps.grok.bot)
 
 ## Problem
 
@@ -113,9 +113,9 @@ Apex class `PricingEngineTest` loads `CedarlineCatalog` and `PricingGoldenCases`
 
 ## Demo
 
-The Price Desk is a browser calculator built on the TypeScript engine. Visitors pick products, quantities, a price book, and a requested discount. The page shows the waterfall from list to floor and whether approval is needed, and by whom.
+Live Price Desk: https://price-desk.apps.grok.bot
 
-Vercel project creation returned 403 from this environment, so the live preview is published on Grok Build after confirmation. The live URL is recorded here once the app is live.
+The Price Desk is a browser calculator built on the TypeScript engine. Visitors pick products, quantities, a price book, and a requested discount. The page shows the waterfall from list to floor and whether approval is needed, and by whom.
 
 Local demo:
 
