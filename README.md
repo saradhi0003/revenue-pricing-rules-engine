@@ -1,22 +1,29 @@
 # Revenue Pricing Rules Engine
 
-[![One-page overview](docs/one-pager.png)](docs/one-pager.png)
-
-Cedarline Commerce needs one quote path that prices a fictional workplace catalog the same way in Apex and TypeScript, including approval routing.
+Price a fictional workplace catalog the same way in TypeScript and Apex, with one waterfall and one approval result.
 
 [![CI](https://github.com/saradhi0003/revenue-pricing-rules-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/saradhi0003/revenue-pricing-rules-engine/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Demo](https://img.shields.io/badge/demo-price%20desk-0f5c4c)](https://price-desk.apps.grok.bot)
 
-## Problem
+**Live demo:** [https://price-desk.apps.grok.bot](https://price-desk.apps.grok.bot) — browser calculator on the synthetic Cedarline Commerce catalog.
 
-Sales quotes drift when list price, volume tiers, bundles, discretionary discounts, and floors are applied in different orders. This repository is a pricing rules engine for the fictional Cedarline Commerce catalog. A TypeScript reference implementation and a pure Apex implementation read the same JSON fixtures and must produce the same waterfall and approval result.
+![Price Desk walkthrough: default desk quote, Workspace Starter bundle, Partner Dual Display, floor clamp, and a blocked discount](docs/price-desk-demo.gif)
+
+<!-- walkthrough: pending real-app recording -->
+
+## The idea / problem
+
+Sales quotes drift when list price, volume tiers, bundles, discretionary discounts, and floors are applied in different orders. Cedarline Commerce is a fictional company that needs one quote path for a workplace catalog.
+
+This repository is that path. A TypeScript reference engine and a pure Apex engine read the same JSON fixtures and must produce the same waterfall and approval result. The Price Desk is a browser calculator on the TypeScript engine.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-  A[Quote input: price book, lines, discount] --> B[List price from catalog]
+  A[Quote input: price book, lines, discount] --> V[Validate price book, SKUs, quantity, discount]
+  V --> B[List price from catalog]
   B --> C[Price book adjustment]
   C --> D[Volume tier on the whole line]
   D --> E[Bundle instances by priority]
@@ -61,6 +68,8 @@ Key decisions:
 | Above 35% | Finance | Yes | Blocked |
 | Any floor clamp | Finance | Yes | Pending, unless blocked |
 
+A requested discount above 35% is blocked even if a floor clamp also applies. A floor clamp on a quote that is otherwise within the ceiling routes to Finance as Pending.
+
 ```mermaid
 flowchart LR
   D[Requested discount] --> Z{0%?}
@@ -77,6 +86,19 @@ flowchart LR
   F[Floor clamp] --> FIN[Finance review]
 ```
 
+## Features
+
+- Shared TypeScript and Apex pricing for the Cedarline Commerce catalog
+- Integer-cent money with half-up percent rounding
+- Standard, Partner, and Enterprise price books
+- Family volume tiers for furniture, electronics, accessories, and services
+- Priority bundles: Workspace Starter, Focus Nook, Dual Display, and Cable Four-Pack
+- Discretionary discount with a 35% ceiling
+- Per-product floor that raises a line total when the discounted amount would go lower
+- Approval routing from Sales Rep through Finance
+- Price Desk calculator that shows the list-to-floor waterfall and the named approver
+- 36 shared golden cases used by TypeScript tests and Apex tests
+
 ## Quickstart
 
 ```bash
@@ -84,6 +106,8 @@ npm install
 npm test
 npm run dev
 ```
+
+`npm test` runs the TypeScript suite. `npm run dev` serves the Price Desk at `http://127.0.0.1:4173`.
 
 Apex tests need a Salesforce org with this DX project deployed:
 
@@ -99,7 +123,17 @@ npm run golden:write
 npm run sync:fixtures
 ```
 
-## Tests
+## Tech stack
+
+- TypeScript pricing engine in `src/engine/`
+- Apex pricing engine in `force-app/main/default/classes/PricingEngine.cls`
+- Salesforce DX project (`sfdx-project.json`, API 62.0)
+- Vite Price Desk in `src/demo/`
+- Vitest for TypeScript tests
+- Shared JSON fixtures in `fixtures/`
+- GitHub Actions for TypeScript tests, production build, and fixture sync
+
+## Testing
 
 TypeScript:
 
@@ -109,29 +143,37 @@ npm test
 
 The suite checks money rounding, engine edge cases, and every shared golden case. There are 36 golden cases in `fixtures/golden-cases.json`.
 
-Apex class `PricingEngineTest` loads `CedarlineCatalog` and `PricingGoldenCases` and compares each case to `PricingEngine.priceQuote`.
-
-## Demo
-
-Live Price Desk: https://price-desk.apps.grok.bot
-
-The Price Desk is a browser calculator built on the TypeScript engine. Visitors pick products, quantities, a price book, and a requested discount. The page shows the waterfall from list to floor and whether approval is needed, and by whom.
-
-Local demo:
-
 ```bash
-npm run dev
+npm run build
 ```
 
-## Security and guardrails
+`npm run build` typechecks with `tsc --noEmit` and builds the Price Desk.
 
-- The catalog, company, and roles are fictional.
-- The demo runs entirely in the browser. It stores no quotes and calls no pricing API.
-- No org IDs, tokens, or personal contact data belong in this repository.
-- Discount above 35% is blocked. A floor clamp escalates to Finance.
+Apex class `PricingEngineTest` loads `CedarlineCatalog` and `PricingGoldenCases` and compares each case to `PricingEngine.priceQuote`. GitHub Actions does not run Apex tests, because that job needs a Salesforce org. The Apex CI job checks that the engine class and golden static resource are present.
+
+## Security & privacy
+
+- The catalog, company, products, and approval roles are fictional sample data.
+- The Price Desk runs in the browser. It stores no quotes and calls no pricing API.
+- This repository should contain no org IDs, tokens, personal contact data, or employer records.
+- Discount above 35% is blocked. A floor clamp escalates to Finance unless the quote is already blocked.
+
+See [SECURITY.md](SECURITY.md) for reporting.
+
+## Roadmap
+
+- Run `PricingEngineTest` against a Salesforce org
+- Keep the TypeScript and Apex engines aligned when fixtures change
+- Record a walkthrough of the live Price Desk
+
+## One-pager
+
+- Markdown: [docs/ONE-PAGER.md](docs/ONE-PAGER.md)
+- Visual: [docs/one-pager.png](docs/one-pager.png)
+- HTML source: [docs/one-pager.html](docs/one-pager.html)
+
+Optional Revenue Cloud mapping: [docs/revenue-cloud-mapping.md](docs/revenue-cloud-mapping.md).
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-Optional Revenue Cloud mapping: [docs/revenue-cloud-mapping.md](docs/revenue-cloud-mapping.md).
