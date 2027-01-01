@@ -52,7 +52,7 @@ The calculator uses the synthetic Cedarline Commerce catalog. Visitors pick prod
 
 - TypeScript engine and calculator
 - Shared test cases
-- Hosted Price Desk calculator
+- Hosted Price Desk calculator at [https://price-desk.apps.grok.bot](https://price-desk.apps.grok.bot)
 
 **Next**
 
