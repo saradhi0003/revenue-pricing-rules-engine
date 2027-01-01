@@ -1,5 +1,7 @@
 # Revenue Pricing Rules Engine
 
+[![One-page overview](docs/one-pager.png)](docs/one-pager.png)
+
 Cedarline Commerce needs one quote path that prices a fictional workplace catalog the same way in Apex and TypeScript, including approval routing.
 
 [![CI](https://github.com/saradhi0003/revenue-pricing-rules-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/saradhi0003/revenue-pricing-rules-engine/actions/workflows/ci.yml)
