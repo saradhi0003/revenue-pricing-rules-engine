@@ -168,7 +168,6 @@ See [SECURITY.md](SECURITY.md) for reporting.
 
 - Run `PricingEngineTest` against a Salesforce org
 - Keep the TypeScript and Apex engines aligned when fixtures change
-- Record a walkthrough of the live Price Desk
 
 ## One-pager
 
