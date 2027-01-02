@@ -10,7 +10,11 @@ Price a fictional workplace catalog the same way in TypeScript and Apex, with on
 
 ![Price Desk walkthrough: default desk quote, Workspace Starter bundle, Partner Dual Display, floor clamp, and a blocked discount](docs/price-desk-demo.gif)
 
-<!-- walkthrough: pending real-app recording -->
+## Walkthrough
+
+[![Walkthrough poster](docs/demo/walkthrough-poster.png)](https://github.com/saradhi0003/revenue-pricing-rules-engine/blob/main/docs/demo/walkthrough.mp4)
+
+Recorded from the public demo (synthetic data). It shows the Price Desk waterfall updating as items, volume tiers, a bundle and the Partner price book are applied, and a discretionary discount where the engine names the approver and checks the floor.
 
 ## The idea / problem
 
